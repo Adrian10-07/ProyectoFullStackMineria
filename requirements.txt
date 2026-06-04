@@ -1,0 +1,8 @@
+pandas
+duckdb
+scikit-learn
+fastapi
+uvicorn
+pydantic
+joblib
+nba_api

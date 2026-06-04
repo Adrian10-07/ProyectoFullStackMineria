@@ -13,8 +13,8 @@ Este repositorio contiene un pipeline completo de Machine Learning y Data Wareho
 ### 1. Clonar el repositorio y preparar el entorno
 Abre tu terminal y ejecuta los siguientes comandos para descargar el código y aislar las dependencias:
 
-git clone [URL_DE_TU_REPOSITORIO]
-cd [NOMBRE_DE_LA_CARPETA]
+git clone [https://github.com/Adrian10-07/ProyectoFullStackMineria.git]
+cd [ProyectoFullStack]
 python -m venv venv
 
 .\venv\Scripts\activate

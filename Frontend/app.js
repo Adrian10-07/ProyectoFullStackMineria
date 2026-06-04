@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 // 2. Cuando el usuario selecciona un equipo, auto-llenar los campos
 document.getElementById('team-selector').addEventListener('change', async (e) => {
     const teamId = e.target.value;
-    if (!teamId) return; // Si elige la opción vacía, no hace nada
+    if (!teamId) return;
 
     try {
         // Buscar los promedios en la API

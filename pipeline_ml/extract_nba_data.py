@@ -41,11 +41,9 @@ def fetch_nba_data(seasons):
         return None
 
 if __name__ == "__main__":
-    # Formato requerido por la API: YYYY-YY
     temporadas_a_extraer = ['2021-22', '2022-23', '2023-24']
     df = fetch_nba_data(temporadas_a_extraer)
     
     if df is not None:
-        # Un vistazo rápido a los datos crudos
         print("\nPrimeras 5 filas del dataset:")
         print(df[['TEAM_ABBREVIATION', 'GAME_DATE', 'MATCHUP', 'WL', 'PTS']].head())

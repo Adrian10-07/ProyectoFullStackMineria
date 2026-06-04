@@ -3,76 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NBA Predictor - Data Mining</title>
+    <title>NBA Predictor - Minimal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Dashboard de Predicción NBA</h1>
-        <p>Modelo de Minería de Datos - Corte 1</p>
+        <div class="header-content">
+            <h1>NBA Predictor</h1>
+            <p>Data Mining Engine</p>
+        </div>
     </header>
 
     <div class="container">
         <aside class="sidebar">
-            <h2>Ingresar Estadísticas</h2>
-            <div class="form-group" style="background: #e2e8f0; padding: 10px; border-radius: 5px;">
-                    <label style="color: #1d428a;">1. Selecciona un Equipo (Auto-llenado):</label>
-                    <select id="team-selector">
-                        <option value="">-- Elige un equipo --</option>
-                        </select>
+            <div class="form-header">
+                <h2>Parámetros</h2>
+                <p>Simula el escenario del partido</p>
             </div>
-            <hr style="margin: 15px 0; border: 0.5px solid #ccc;">
+
+            <div class="form-group highlight-group">
+                <label for="team-selector">Selecciona un Equipo (Auto-llenado):</label>
+                <select id="team-selector">
+                    <option value="">-- Elige un equipo --</option>
+                </select>
+            </div>
+            
+            <div class="divider"></div>
+
             <form id="prediction-form">
-                <div class="form-group">
-                    <label>Condición:</label>
-                    <select id="is_home">
-                        <option value="1">Local</option>
-                        <option value="0">Visitante</option>
-                    </select>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Condición:</label>
+                        <select id="is_home">
+                            <option value="1">Local</option>
+                            <option value="0">Visitante</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>% Tiros de Campo (ej. 0.45):</label>
-                    <input type="number" id="fg_pct" step="0.01" value="0.45" required>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>% TC (ej. 0.45):</label>
+                        <input type="number" id="fg_pct" step="0.01" value="0.45" required>
+                    </div>
+                    <div class="form-group">
+                        <label>% 3PT (ej. 0.35):</label>
+                        <input type="number" id="fg3_pct" step="0.01" value="0.35" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>% Tiros de 3 (ej. 0.35):</label>
-                    <input type="number" id="fg3_pct" step="0.01" value="0.35" required>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>% TL (ej. 0.80):</label>
+                        <input type="number" id="ft_pct" step="0.01" value="0.80" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rebotes:</label>
+                        <input type="number" id="reb" value="45" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>% Tiros Libres (ej. 0.80):</label>
-                    <input type="number" id="ft_pct" step="0.01" value="0.80" required>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Asistencias:</label>
+                        <input type="number" id="ast" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Robos:</label>
+                        <input type="number" id="stl" value="8" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Rebotes Totales:</label>
-                    <input type="number" id="reb" value="45" required>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bloqueos:</label>
+                        <input type="number" id="blk" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pérdidas:</label>
+                        <input type="number" id="tov" value="13" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Asistencias:</label>
-                    <input type="number" id="ast" value="25" required>
-                </div>
-                <div class="form-group">
-                    <label>Robos:</label>
-                    <input type="number" id="stl" value="8" required>
-                </div>
-                <div class="form-group">
-                    <label>Bloqueos:</label>
-                    <input type="number" id="blk" value="5" required>
-                </div>
-                <div class="form-group">
-                    <label>Pérdidas (Turnovers):</label>
-                    <input type="number" id="tov" value="13" required>
-                </div>
+
                 <div class="form-group">
                     <label>Faltas Personales:</label>
                     <input type="number" id="pf" value="20" required>
                 </div>
-                <button type="submit">Generar Predicción</button>
+
+                <button type="submit">Calcular Predicción</button>
             </form>
         </aside>
 
         <main class="dashboard">
-            <div class="card" id="card-pronostico">
-                <h3>Pronóstico</h3>
+            <div class="card feature-card" id="card-pronostico">
+                <h3>Pronóstico del Modelo</h3>
                 <div class="value" id="res-pronostico">--</div>
             </div>
             <div class="card">
@@ -82,10 +106,6 @@
             <div class="card">
                 <h3>Margen Proyectado</h3>
                 <div class="value"><span id="res-margen">0</span> pts</div>
-            </div>
-            <div class="card">
-                <h3>Estado del Modelo</h3>
-                <div class="value status-ok">API Conectada</div>
             </div>
         </main>
     </div>

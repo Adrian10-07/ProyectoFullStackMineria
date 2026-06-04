@@ -33,9 +33,9 @@ try:
     scaler = joblib.load(SCALER_PATH)
     modelo_clf = joblib.load(CLF_PATH)
     modelo_reg = joblib.load(REG_PATH)
-    print("✅ ¡Modelos cargados correctamente!")
+    print(" ¡Modelos cargados correctamente!")
 except Exception as e:
-    print(f"❌ ERROR CRÍTICO al cargar modelos: {e}")
+    print(f" ERROR CRÍTICO al cargar modelos: {e}")
     print(f"Verifica que los archivos .joblib estén en esta ruta: {API_DIR}")
 
 def get_db_connection():
