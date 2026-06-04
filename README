@@ -1,0 +1,48 @@
+# NBA Predictor - Full Stack Data Mining
+
+**Autor:** Angel Adrian Sánchez Garcia  
+**Curso:** Minería de Datos - 2026
+
+Este repositorio contiene un pipeline completo de Machine Learning y Data Warehousing para predecir resultados de la NBA basado en estadísticas avanzadas.
+
+## Requisitos Previos
+* Python 3.10 o superior.
+
+## Pasos para ejecutar el proyecto localmente
+
+### 1. Clonar el repositorio y preparar el entorno
+Abre tu terminal y ejecuta los siguientes comandos para descargar el código y aislar las dependencias:
+
+git clone [URL_DE_TU_REPOSITORIO]
+cd [NOMBRE_DE_LA_CARPETA]
+python -m venv venv
+
+.\venv\Scripts\activate
+
+source venv/bin/activate
+
+### 2. Instalar dependencias
+Asegúrate de que el entorno virtual esté activado y ejecuta:
+
+Bash
+pip install -r requirements.txt
+(Nota: El archivo requirements.txt incluye dependencias clave como pandas, duckdb, scikit-learn, fastapi, uvicorn, pydantic, joblib y nba_api).
+
+### 3. Ejecutar el Pipeline de Datos (Opcional)
+Los modelos ya están entrenados y la base de datos generada en el repositorio, pero si deseas replicar el proceso desde cero, ejecuta los scripts en este orden:
+
+Extraer datos: python pipeline_ml/extract_nba_data.py
+
+Crear Data Warehouse: python pipeline_ml/pipeline_datos.py
+
+Entrenar Modelos: python pipeline_ml/entrenar_modelos.py
+
+### 4. Levantar el Servidor (Backend)
+Para encender la API que consumirá los modelos, abre una terminal en la raíz del proyecto y ejecuta:
+
+Bash
+uvicorn Api.api:app --reload
+El servidor se iniciará en http://127.0.0.1:8000.
+
+5. Abrir la Interfaz Gráfica (Frontend)
+No es necesario compilar nada. Abre el explorador de archivos, dirígete a la carpeta frontend y haz doble clic en el archivo index.html para abrir el dashboard interactivo en tu navegador predeterminado.
